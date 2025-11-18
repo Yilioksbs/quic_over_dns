@@ -11,10 +11,10 @@ RESOLVER=${RESOLVER:-1.1.1.1:53}
 # Run client in background with nohup
 nohup ./slipstream-client \
   --congestion-control=cubic \
-  --tcp-listen-port=5201 \
+  --tcp-listen-port=5205 \
   --resolver="$RESOLVER" \
   --domain="$DOMAIN" \
-  --keep-alive-interval=60 > client.log 2>&1 &
+  --keep-alive-interval=120000 > client.log 2>&1 &
 
 echo
 echo "✅ Slipstream client started!"
