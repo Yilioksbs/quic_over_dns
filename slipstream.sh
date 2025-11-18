@@ -36,7 +36,7 @@ BIN="/usr/local/bin/slipstream-server-v0.0.2"
 BIN_URL="https://raw.githubusercontent.com/Mahboub-power-is-back/quic_over_dns/main/slipstream-server-v0.0.2"
 KEY_PATH="$CERT_DIR/key.pem"
 CERT_PATH="$CERT_DIR/cert.pem"
-DNS_PORT=5300
+DNS_PORT=5205
 
 # Optional integrity pin: export SLIPSTREAM_SHA256="abcdef..."
 PIN_SHA256="${SLIPSTREAM_SHA256:-}"
@@ -152,8 +152,8 @@ netfilter-persistent save || true
 # UFW (best-effort): allow 5300 if UFW is active/enforcing
 if command -v ufw >/dev/null 2>&1; then
   if ufw status | grep -qi "Status: active"; then
-    ufw allow 5300/udp || true
-    ufw allow 5300/tcp || true
+    ufw allow 5205/udp || true
+    ufw allow 5205/tcp || true
   fi
 fi
 
@@ -176,7 +176,7 @@ ExecStart=/usr/local/bin/slipstream-server-v0.0.2 \
   --domain=REPLACE_WITH_NS_DOMAIN \
   --cert=/root/slipstream/certs/cert.pem \
   --key=/root/slipstream/certs/key.pem \
-  --dns-listen-port=5300 \
+  --dns-listen-port=5205 \
   --target-address=127.0.0.1:22
 Restart=on-failure
 User=root
